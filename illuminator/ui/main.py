@@ -55,6 +55,8 @@ class Main(QMainWindow):
 
     def _menu(self):
         m = self.menuBar(); m.clear()
+        if not m.cornerWidget(Qt.Corner.TopLeftCorner):  # Symbol und Name links neben dem Menü
+            w = QWidget(m); w.setObjectName("appname"); h = QHBoxLayout(w); h.setContentsMargins(8, 0, 8, 0); h.setSpacing(7); i = QLabel(); i.setPixmap(QApplication.windowIcon().pixmap(QSize(20, 20), self.devicePixelRatioF())); h.addWidget(i); h.addWidget(QLabel(AB.NAME)); m.setCornerWidget(w, Qt.Corner.TopLeftCorner); w.show()
         for t, ks in ((T("&Datei", "&File"), "open folder - save batch clipimg - print sheet - quit"), (T("&Bearbeiten", "&Edit"), "undo redo - copy paste sync autoall - resetall - spaces prefs"), (T("&Ansicht", "&View"), "split side keepA - fit one zin zout - grid full - loupe focus eyezoom sample proof"), (T("&Foto", "&Photo"), "auto - prev next - r0 r1 r2 r3 r4 r5 - pick reject unflag - meta metacopy - lut"), (T("&Hilfe", "&Help"), "help - by about coffee")):
             u = m.addMenu(t); [u.addSeparator() if k == "-" else u.addAction(self.ac[k]) for k in ks.split()]
 
@@ -607,7 +609,7 @@ class Main(QMainWindow):
         else: self.mid.addWidget(self.filmw); self.stack.setCurrentIndex(0); self.mid.setSizes([700, 150])
         self.filmw.show(); self._filmsize(on)
 
-    def review(self, on): [w.setVisible(not on) for w in (self.left, self.right, self.menuBar())]; self.showFullScreen() if on else self.showNormal(); on and self.say(T("Sichten: ← → blättern, 0–5 Sterne, P Auswahl, X verwerfen, F11 beenden", "Review: ← → browse, 0–5 stars, P pick, X reject, F11 exit"))
+    def review(self, on): [w.setVisible(not on) for w in (self.left, self.right, self.menuBar())]; self.showFullScreen() if on else self.showMaximized(); on and self.say(T("Sichten: ← → blättern, 0–5 Sterne, P Auswahl, X verwerfen, F11 beenden", "Review: ← → browse, 0–5 stars, P pick, X reject, F11 exit"))
 
     # Uebertragen
     def copy_set(self): self.doc and (setattr(self, "clip", copy.deepcopy(self.doc.p)), self.say(T("Einstellungen kopiert.", "Settings copied.")))
@@ -845,7 +847,7 @@ def run(paths=(), plugin=None):
         if st["lang"] == "de" and tr.load("qtbase_de", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)): app.installTranslator(tr)
         style(app, st); w = Main(st); st.get("geo") and w.restoreGeometry(QByteArray.fromBase64(st["geo"].encode())); st.get("split") and w.sp.restoreState(QByteArray.fromBase64(st["split"].encode())); paths = paths or st.pop("reopen", []); st.pop("reopen", None)
         if plugin: w.plugin = plugin; w.goB.setText(T("Übernehmen", "Apply")); paths = [plugin]
-        w.show(); paths and w.add(paths, True); app.exec(); paths = []
+        w.showMaximized(); paths and w.add(paths, True); app.exec(); paths = []
         if not w.restart: break
         w.deleteLater()
     save_state(st); GPU.stop(); return 0 if not plugin or w.plugdone else 1

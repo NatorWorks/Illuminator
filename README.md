@@ -12,8 +12,8 @@ Die fertigen Pakete liegen unter **[Releases](../../releases)**.
 
 | System | Datei | Installieren |
 |---|---|---|
-| Linux Mint 21/22, Ubuntu ab 22.04, Debian ab 12 | `.deb` | `sudo apt install ./illuminator_1.0.0_amd64.deb` |
-| Fedora | `.rpm` | `sudo dnf install ./illuminator-1.0.0-1.x86_64.rpm` |
+| Linux Mint 21/22, Ubuntu ab 22.04, Debian ab 12 | `.deb` | `sudo apt install ./illuminator_1.0.1_amd64.deb` |
+| Fedora | `.rpm` | `sudo dnf install ./illuminator-1.0.1-1.x86_64.rpm` |
 | Andere | `.AppImage` | ausführbar machen und starten |
 
 Nur für 64-Bit-Rechner (x86_64). Läuft unter X11 und Wayland.

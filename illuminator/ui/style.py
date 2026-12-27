@@ -47,7 +47,7 @@ QMainWindow,QDialog,QWidget#root {{ background:{c['bg']}; }}
 QWidget#panel,QScrollArea#panel,QScrollArea#panel>QWidget>QWidget {{ background:{c['panel']}; }}
 QToolTip {{ background:{c['raised']}; color:{c['text']}; border:1px solid {c['line']}; padding:5px; }}
 QMenu {{ background:{c['raised']}; border:1px solid {c['line']}; padding:4px; }} QMenu::item {{ padding:6px 26px 6px 14px; border-radius:4px; }} QMenu::item:selected {{ background:{c['acc']}; color:#16181b; }} QMenu::separator {{ height:1px; background:{c['line']}; margin:4px 8px; }}
-QMenuBar {{ background:{c['bg']}; }} QMenuBar::item {{ padding:5px 10px; background:transparent; }} QMenuBar::item:selected {{ background:{c['raised']}; border-radius:4px; }}
+QMenuBar {{ background:{c['bg']}; }} QWidget#appname, QWidget#appname QLabel {{ background:transparent; font-weight:600; }} QMenuBar::item {{ padding:5px 10px; background:transparent; }} QMenuBar::item:selected {{ background:{c['raised']}; border-radius:4px; }}
 QPushButton {{ background:{c['raised']}; border:1px solid {c['line']}; border-radius:6px; padding:6px 12px; }} QPushButton:hover {{ border-color:{c['acc']}; }} QPushButton:checked {{ background:{c['acc']}; color:#16181b; border-color:{c['acc']}; }} QPushButton:disabled {{ color:{c['dim']}; border-color:{c['raised']}; }}
 QPushButton#go {{ background:{c['acc']}; color:#16181b; font-weight:600; border:none; padding:7px 16px; }}
 QToolButton {{ background:transparent; border:none; border-radius:6px; padding:5px; }} QToolButton:hover {{ background:{c['raised']}; }} QToolButton:checked {{ background:{c['raised']}; }} QToolButton:focus,QPushButton:focus {{ border:1px solid {c['acc2']}; }}

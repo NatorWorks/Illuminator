@@ -1,4 +1,4 @@
-ILLUMINATOR 1.0.0 - Fotobearbeitung mit Motiverkennung
+ILLUMINATOR 1.0.1 - Fotobearbeitung mit Motiverkennung
 © 2026 Sascha Pape - freie Software unter der GNU GPL, Version 3 oder später
 
 INSTALLIEREN

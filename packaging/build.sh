@@ -88,6 +88,7 @@ if command -v update-desktop-database >/dev/null 2>&1; then update-desktop-datab
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then gtk-update-icon-cache -qtf /usr/share/icons/hicolor || true; fi
 exit 0
 C
+sed -i '1r packaging/schreibtisch.sh' $D/DEBIAN/postinst  # Symbol auf dem Schreibtisch
 cp $D/DEBIAN/postinst $D/DEBIAN/postrm; chmod 755 $D/DEBIAN/post*; (cd $D && find opt usr -type f -print0 | xargs -0 md5sum > DEBIAN/md5sums); dpkg-deb --root-owner-group -Zxz -z6 -b $D dist/illuminator_${V}_amd64.deb >/dev/null
 # --- Fedora
 R=$B/rpm; mkdir -p $R/{SPECS,RPMS,BUILD,BUILDROOT}; cat > $R/SPECS/i.spec <<C
@@ -118,6 +119,7 @@ cp -a $T/. %{buildroot}/
 /usr/share/icons/hicolor/*/apps/$ID.*
 /usr/share/doc/illuminator
 C
+{ echo %post; cat packaging/schreibtisch.sh; echo %postun; cat packaging/schreibtisch.sh; } >> $R/SPECS/i.spec
 rpmbuild --quiet --define "_topdir $R" -bb $R/SPECS/i.spec; cp $R/RPMS/x86_64/*.rpm dist/illuminator-$V-1.x86_64.rpm
 # --- AppImage
 if [ -f "$1" ]; then P=$B/AppDir; mkdir -p $P/usr/share; cp -a $B/app/illuminator $P/usr/illuminator; cp -a $T/usr/share/{metainfo,applications,icons,doc} $P/usr/share/; cp packaging/$ID.desktop $B/icons/256.png $P/; mv $P/256.png $P/$ID.png; ln -s $ID.png $P/.DirIcon
