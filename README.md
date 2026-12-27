@@ -1,6 +1,6 @@
 # Illuminator
 
-**Fotobearbeitung mit Motiverkennung für Linux.** Illuminator erkennt Motiv, Gesichter und Himmel und verbessert Fotos mit einem Klick oder von Hand. Alles läuft auf deinem Rechner, kein Foto wird hochgeladen.
+**Fotobearbeitung mit Motiverkennung für Linux und Windows.** Illuminator erkennt Motiv, Gesichter und Himmel und verbessert Fotos mit einem Klick oder von Hand. Alles läuft auf deinem Rechner, kein Foto wird hochgeladen.
 
 [English summary](#english)
 
@@ -12,9 +12,12 @@ Die fertigen Pakete liegen unter **[Releases](../../releases)**.
 
 | System | Datei | Installieren |
 |---|---|---|
+| Windows 10 und 11 (64 Bit) | `.exe` | `Illuminator-1.0.1-Setup.exe` starten |
 | Linux Mint 21/22, Ubuntu ab 22.04, Debian ab 12 | `.deb` | `sudo apt install ./illuminator_1.0.1_amd64.deb` |
 | Fedora | `.rpm` | `sudo dnf install ./illuminator-1.0.1-1.x86_64.rpm` |
 | Andere | `.AppImage` | ausführbar machen und starten |
+
+Meldet sich Windows mit „Der Computer wurde durch Windows geschützt“, auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken. Das Setup ist nicht signiert.
 
 Nur für 64-Bit-Rechner (x86_64). Läuft unter X11 und Wayland.
 
@@ -64,7 +67,7 @@ sh illuminator/engine/build.sh     # Rechenkern übersetzen
 python -m illuminator              # starten
 ```
 
-Pakete bauen: `packaging/build.sh [Pfad zur AppImage-Laufzeit]` (braucht zusätzlich `dpkg-deb`, `rpmbuild` und `mksquashfs`).
+Pakete bauen: `packaging/build.sh [Pfad zur AppImage-Laufzeit]` (braucht zusätzlich `dpkg-deb`, `rpmbuild` und `mksquashfs`). Das Windows-Setup baut `windows/bauen.sh`, ebenfalls unter Linux.
 
 ## Bekannte Grenzen
 
@@ -86,8 +89,8 @@ Eingebaute Bausteine, Modelle, Looks und Trainingsbilder stehen mit Urhebern und
 
 ## English
 
-**Photo editing with scene detection for Linux.** Illuminator recognises scenes, faces and sky and enhances photos with one click or full manual control. Everything runs locally, no photo is uploaded.
+**Photo editing with scene detection for Linux and Windows.** Illuminator recognises scenes, faces and sky and enhances photos with one click or full manual control. Everything runs locally, no photo is uploaded.
 
 Highlights: 15 scene types, AI denoise, star-safe hot pixel removal in raw sensor data, sky masking and replacement, portrait tools, 75 looks plus your own `.cube` files, RAW support via LibRaw, export to JPG, TIFF, PNG, DNG, WebP, AVIF and JPEG XL. The interface is available in English and German.
 
-Get the `.deb`, `.rpm` or AppImage from [Releases](../../releases). Licensed under GPL-3.0-or-later.
+Get the Windows setup, `.deb`, `.rpm` or AppImage from [Releases](../../releases). Licensed under GPL-3.0-or-later.

@@ -48,11 +48,14 @@ class Gpu:
 
     def _safe(self, want):
         """Erster Test je Treiber in eigenem Prozess: stuerzt der Treiber ab, laeuft das Programm trotzdem weiter"""
-        d = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "illuminator"); f = os.path.join(d, "gpu-test.json"); key = [want, sys.argv[0], platform.release()]
+        d = os.path.join((os.environ.get("LOCALAPPDATA") if sys.platform == "win32" else os.environ.get("XDG_CACHE_HOME")) or os.path.expanduser("~/.cache"), "illuminator"); f = os.path.join(d, "gpu-test.json"); key = [want, sys.argv[0], platform.release()]
         for p in sorted(glob.glob("/sys/class/drm/card*/device/device")) + ["/sys/module/nvidia/version"]:
             try: key.append(open(p).read().strip())
             except OSError: pass
         for p in glob.glob("/usr/lib*/**/libEGL*.so*", recursive=True)[:12]: key.append(int(os.path.getmtime(p)))
+        if sys.platform == "win32":     # aendert sich mit jedem neuen Treiber
+            try: key.append(int(os.path.getmtime(os.path.join(os.environ.get("SystemRoot", "C:/Windows"), "System32/DriverStore/FileRepository"))))
+            except OSError: pass
         key = json.dumps(key)
         try:
             with open(f) as h: r = json.load(h)
@@ -88,6 +91,13 @@ class Gpu:
             done.set()
 
     def _init(self):
+        if sys.platform == "win32":     # WGL ueber ein unsichtbares Fenster; die Karte waehlt Windows
+            import glcontext
+            self.ctx = c = glcontext.default_backend()(mode="standalone", glversion=330); c.__enter__()
+            gs = ct.CFUNCTYPE(ct.c_char_p, U)(c.load_opengl_function("glGetString")); self.name = (gs(0x1F01) or b"?").decode(errors="replace"); self.names = [self.name]
+            self.soft = any(s in self.name.lower() for s in ("llvmpipe", "softpipe", "swrast", "software", "gdi generic", "basic render"))
+            if self.soft and self.want == "auto" and not os.environ.get("ILLUMINATOR_GPU") == "force": raise RuntimeError("Nur Software-OpenGL vorhanden")
+            self._setup(c.load_opengl_function); return
         E = ct.CDLL("libEGL.so.1"); E.eglGetProcAddress.restype = V; E.eglGetProcAddress.argtypes = [ct.c_char_p]
         def ef(n, r, *a): p = E.eglGetProcAddress(n.encode()) or ct.cast(getattr(E, n), V).value; return ct.CFUNCTYPE(r, *a)(p)
         init = ef("eglInitialize", I, V, V, V); bind = ef("eglBindAPI", I, I); choose = ef("eglChooseConfig", I, V, V, V, I, V); mk = ef("eglCreateContext", V, V, V, V, V); cur = ef("eglMakeCurrent", I, V, V, V, V); term = ef("eglTerminate", I, V); kill = ef("eglDestroyContext", I, V, V); dps = []
@@ -108,11 +118,14 @@ class Gpu:
         if not cand: raise RuntimeError("Kein OpenGL 3.3 gefunden")
         pick = [x for x in cand if x[1] == self.want] or sorted(cand, key=lambda x: -x[0]); _, self.name, d, c, self.soft = pick[0]
         if self.soft and self.want == "auto" and not os.environ.get("ILLUMINATOR_GPU") == "force": raise RuntimeError("Nur Software-OpenGL vorhanden")
-        self.ctx = (d, c); cur(d, None, None, c); G = {}
+        self.ctx = (d, c); cur(d, None, None, c); self._setup(lambda n: E.eglGetProcAddress(n.encode()))
+
+    def _setup(self, addr):
+        G = {}
         for n, r, *a in (("glCreateShader", U, U), ("glShaderSource", None, U, I, V, V), ("glCompileShader", None, U), ("glGetShaderiv", None, U, U, V), ("glGetShaderInfoLog", None, U, I, V, V), ("glCreateProgram", U), ("glAttachShader", None, U, U), ("glLinkProgram", None, U), ("glGetProgramiv", None, U, U, V), ("glUseProgram", None, U), ("glGetUniformLocation", I, U, ct.c_char_p),
                          ("glUniform1i", None, I, I), ("glUniform1f", None, I, F), ("glUniform3f", None, I, F, F, F), ("glUniform4f", None, I, F, F, F, F), ("glGenTextures", None, I, V), ("glBindTexture", None, U, U), ("glActiveTexture", None, U), ("glTexImage2D", None, U, I, I, I, I, I, U, U, V), ("glTexSubImage2D", None, U, I, I, I, I, I, U, U, V), ("glTexImage3D", None, U, I, I, I, I, I, I, U, U, V), ("glTexParameteri", None, U, U, I), ("glPixelStorei", None, U, I),
                          ("glGenFramebuffers", None, I, V), ("glBindFramebuffer", None, U, U), ("glFramebufferTexture2D", None, U, U, U, U, I), ("glCheckFramebufferStatus", U, U), ("glViewport", None, I, I, I, I), ("glGenVertexArrays", None, I, V), ("glBindVertexArray", None, U), ("glDrawArrays", None, U, I, I), ("glReadPixels", None, I, I, I, I, U, U, V), ("glGetError", U), ("glGetIntegerv", None, U, V), ("glDisable", None, U)):
-            p = E.eglGetProcAddress(n.encode())
+            p = addr(n)
             if not p: raise RuntimeError(n)
             G[n[2:]] = ct.CFUNCTYPE(r, *a)(p)
         self.G = G; G["PixelStorei"](0xCF5, 1); G["PixelStorei"](0xD05, 1); G["Disable"](0xBE2); G["Disable"](0xBD0); m = I(); G["GetIntegerv"](0x0D33, ct.byref(m)); self.maxs = min(8192, m.value)

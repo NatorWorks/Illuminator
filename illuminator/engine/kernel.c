@@ -4,7 +4,11 @@
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
+#ifdef _WIN32   /* dort zwei DLLs statt Auswahl beim Laden, siehe windows/bauen.sh */
+#define MV
+#else
 #define MV __attribute__((target_clones("arch=x86-64-v3","default")))
+#endif
 #define LUTN 4096
 static inline float clampf(float x,float a,float b){return x<a?a:(x>b?b:x);}
 static inline float s2l(float c){return c<=0.04045f?c/12.92f:powf((c+0.055f)/1.055f,2.4f);}

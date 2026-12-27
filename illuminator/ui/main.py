@@ -14,7 +14,7 @@ from . import dialogs as DL, files as FD, style as S, work
 from .canvas import Canvas
 from .widgets import ColorButton, Curve, NoWheelCombo, Row, Scope, Section, Wheels, tool
 
-DATA = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "illuminator")
+DATA = os.path.join((os.environ.get("APPDATA") if sys.platform == "win32" else os.environ.get("XDG_DATA_HOME")) or os.path.expanduser("~/.local/share"), "illuminator")
 HUES = ["#d94f4a", "#e08a3c", "#d9c23c", "#58a84e", "#3fa9a5", "#4a78d0", "#8b5cc4", "#c653a5"]
 RATIOS = [("free", "Frei", "Free", None), ("orig", "Original", "Original", 0), ("1:1", "1:1", "1:1", 1), ("3:2", "3:2", "3:2", 1.5), ("4:3", "4:3", "4:3", 4 / 3), ("5:4", "5:4", "5:4", 1.25), ("7:5", "7:5", "7:5", 1.4), ("16:9", "16:9", "16:9", 16 / 9), ("2:1", "2:1", "2:1", 2), ("a4", "A4", "A4", 2 ** .5), ("2:3", "2:3 hoch", "2:3 portrait", 2 / 3), ("4:5", "4:5 hoch", "4:5 portrait", .8), ("9:16", "9:16 hoch", "9:16 portrait", 9 / 16)]
 
@@ -812,7 +812,7 @@ class Main(QMainWindow):
 
 from PySide6.QtCore import QThread
 QThreadLow = QThread.Priority.LowPriority
-CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "illuminator", "einstellungen.json")
+CONF = os.path.join((os.environ.get("APPDATA") if sys.platform == "win32" else os.environ.get("XDG_CONFIG_HOME")) or os.path.expanduser("~/.config"), "illuminator", "einstellungen.json")
 
 
 def load_state():
@@ -836,7 +836,7 @@ def style(app, st):
     for n, d in (("ab", "M4 6l4 4 4-4"), ("auf", "M4 10l4-4 4 4")):
         ar[n] = os.path.join(DATA, n + ".svg")
         with open(ar[n], "w") as f: f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="{d}" fill="none" stroke="{S.C["dim"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    FD.theme(DATA); app.setStyle("Fusion"); from PySide6.QtGui import QPalette; pal = QPalette(); [pal.setColor(getattr(QPalette.ColorRole, r), QColor(S.C[c])) for r, c in (("Window", "bg"), ("WindowText", "text"), ("Base", "raised"), ("AlternateBase", "panel"), ("Text", "text"), ("Button", "raised"), ("ButtonText", "text"), ("Highlight", "acc"), ("ToolTipBase", "raised"), ("ToolTipText", "text"), ("PlaceholderText", "dim"))]; app.setPalette(pal); app.setStyleSheet(S.qss(st.get("font", 10)).replace("CHECK", ck).replace("ARROW_DOWN", ar["ab"]).replace("ARROW_UP", ar["auf"]))
+    FD.theme(DATA); app.setStyle("Fusion"); from PySide6.QtGui import QPalette; pal = QPalette(); [pal.setColor(getattr(QPalette.ColorRole, r), QColor(S.C[c])) for r, c in (("Window", "bg"), ("WindowText", "text"), ("Base", "raised"), ("AlternateBase", "panel"), ("Text", "text"), ("Button", "raised"), ("ButtonText", "text"), ("Highlight", "acc"), ("ToolTipBase", "raised"), ("ToolTipText", "text"), ("PlaceholderText", "dim"))]; app.setPalette(pal); app.setStyleSheet(S.qss(st.get("font", 10)).replace("CHECK", ck.replace("\\", "/")).replace("ARROW_DOWN", ar["ab"].replace("\\", "/")).replace("ARROW_UP", ar["auf"].replace("\\", "/")))
 
 
 def run(paths=(), plugin=None):

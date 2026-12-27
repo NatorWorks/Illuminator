@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Sascha Pape
 """Fotos laden und speichern, Farbprofile, Metadaten."""
-import io, json, os, re, tempfile
+import io, json, os, re, sys, tempfile
 from xml.sax.saxutils import escape
 import numpy as np
 import cv2
@@ -17,6 +17,13 @@ ALL = RAW | STD
 FORMATS = {"jpg": "JPG", "tif": "TIF", "png": "PNG", "dng": "DNG (RAW, linear)", "webp": "WebP", "avif": "AVIF", "jxl": "JPEG XL"}
 SPACES = {"srgb": ("sRGB", QColorSpace.NamedColorSpace.SRgb), "p3": ("Display P3", QColorSpace.NamedColorSpace.DisplayP3),
           "adobe": ("Adobe-RGB-kompatibel", QColorSpace.NamedColorSpace.AdobeRgb), "prophoto": ("ProPhoto-kompatibel", QColorSpace.NamedColorSpace.ProPhotoRgb)}
+
+
+def imread(path, flags):
+    """cv2.imread, das unter Windows auch Umlaute im Pfad vertraegt"""
+    if sys.platform != "win32": return cv2.imread(path, flags)
+    a = np.fromfile(path, np.uint8)
+    return cv2.imdecode(a, flags) if a.size else None
 
 
 def ext(p):
@@ -108,7 +115,7 @@ def load(path):
         with open(path, "rb") as f: d = f.read()
         return _rgb(_to16(imagecodecs.jpegxl_decode(d) if e == "jxl" else imagecodecs.jpegxr_decode(d))), info
     if e in ("hdr", "pic"):   # HDR-Bilder mit sanfter Tonwertkurve in den darstellbaren Bereich holen
-        d = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+        d = imread(path, cv2.IMREAD_UNCHANGED)
         if d is None: raise ValueError("HDR nicht lesbar")
         d = d[..., ::-1].astype(np.float32); y = d @ np.float32([.2126, .7152, .0722]); d *= .18 / max(1e-6, float(np.exp(np.log(y + 1e-6).mean()))); d = d * (1 + d / 16) / (1 + d); return _rgb(_to16(np.where(d <= .0031308, d * 12.92, 1.055 * np.maximum(d, 1e-9) ** (1 / 2.4) - .055))), info
     if e in ("tif", "tiff"):
@@ -133,7 +140,7 @@ def load(path):
         except Exception:
             pass
     if e == "png":
-        d = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+        d = imread(path, cv2.IMREAD_UNCHANGED)
         if d is not None and d.dtype == np.uint16:
             if d.ndim == 3:
                 d = cv2.cvtColor(d, cv2.COLOR_BGRA2RGBA if d.shape[2] == 4 else cv2.COLOR_BGR2RGB)

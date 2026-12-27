@@ -69,7 +69,7 @@ def choose():
     global _sel, info
     if _sel is not None: return _sel
     if want == "off" or os.environ.get("ILLUMINATOR_GPU") == "off": _sel = -1; info = "Prozessor"; return _sel
-    d = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "illuminator"); f = os.path.join(d, "ki-test.json"); key = [sys.argv[0], platform.release(), os.environ.get("ILLUMINATOR_GPU", "")] + [int(os.path.getmtime(p)) for p in sorted(glob.glob("/usr/share/vulkan/icd.d/*") + glob.glob("/etc/vulkan/icd.d/*") + [os.path.join(D, "denoise.bin")])]
+    d = os.path.join((os.environ.get("LOCALAPPDATA") if sys.platform == "win32" else os.environ.get("XDG_CACHE_HOME")) or os.path.expanduser("~/.cache"), "illuminator"); f = os.path.join(d, "ki-test.json"); key = [sys.argv[0], platform.release(), os.environ.get("ILLUMINATOR_GPU", "")] + [int(os.path.getmtime(p)) for p in sorted(glob.glob("/usr/share/vulkan/icd.d/*") + glob.glob("/etc/vulkan/icd.d/*") + [x for x in (os.path.join(os.environ.get("SystemRoot", "C:/Windows"), "System32/DriverStore/FileRepository"),) if os.path.exists(x)] + [os.path.join(D, "denoise.bin")])]
     r = None
     try:
         with open(f) as h: r = json.load(h)

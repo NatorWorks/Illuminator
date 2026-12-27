@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Sascha Pape
 """Anbindung der C-Routinen, zeilenweise auf mehrere Kerne verteilt."""
-import ctypes, os
+import ctypes, os, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from .gpu import GPU
 
-_lib = ctypes.CDLL(os.path.join(os.path.dirname(__file__), "libkernel.so"))
+if sys.platform == "win32":     # zwei Fassungen: fuer Prozessoren mit AVX2 und fuer alle anderen
+    _lib = ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kernel-v3.dll" if ctypes.windll.kernel32.IsProcessorFeaturePresent(40) else "kernel.dll"))
+else: _lib = ctypes.CDLL(os.path.join(os.path.dirname(__file__), "libkernel.so"))
 _N = max(1, os.cpu_count() or 1)
 _pool = ThreadPoolExecutor(_N)
 F = ctypes.c_float
