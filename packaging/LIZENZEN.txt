@@ -1,0 +1,201 @@
+Illuminator - © 2026 Sascha Pape
+
+Illuminator ist freie Software: Du darfst es unter den Bedingungen der
+GNU General Public License, Version 3 oder (nach deiner Wahl) jeder spaeteren
+Version, weitergeben und veraendern. Es kommt OHNE JEDE GARANTIE.
+Der volle Text steht in der Datei LICENSE und unter
+https://www.gnu.org/licenses/gpl-3.0.html
+
+Enthaltene Bausteine und ihre Lizenzen:
+Qt 6 und PySide6            LGPL-3.0        https://www.qt.io
+OpenCV                      Apache-2.0      https://opencv.org
+FFmpeg (in OpenCV)          LGPL-2.1        https://ffmpeg.org
+LibRaw / rawpy              LGPL-2.1 / MIT  https://www.libraw.org
+ncnn                        BSD-3-Clause    https://github.com/Tencent/ncnn
+NumPy                       BSD-3-Clause    https://numpy.org
+Pillow                      MIT-CMU         https://python-pillow.org
+libheif, libde265 / pi-heif LGPL-3.0 / BSD  https://github.com/bigcat88/pillow_heif
+imagecodecs, tifffile       BSD-3-Clause    https://github.com/cgohlke
+libjxl, jxrlib              BSD             
+piexif                      MIT             https://github.com/hMatoba/Piexif
+XCB-Hilfsbibliotheken       MIT             https://xcb.freedesktop.org
+Python                      PSF-2.0         https://www.python.org
+PyInstaller-Startprogramm   GPL-2.0 mit Ausnahme fuer gebaute Programme
+
+Erkennungsmodelle:
+YuNet (Gesichter)           MIT             OpenCV Zoo
+PP-HumanSeg (Personen)      Apache-2.0      OpenCV Zoo / PaddleSeg
+MobileNetV2 (Szenen)        Apache-2.0      OpenCV Zoo
+MediaPipe Face Mesh         Apache-2.0      Google
+U2-Net klein (Motiv)        Apache-2.0      Xuebin Qin u. a.
+Sky Segmentation (Himmel)   MIT             Copyright (c) 2021 xiongzhu666
+FFDNet (Entrauschung)       MIT             Copyright (c) 2019 Kai Zhang, KAIR
+  fuer Illuminator nachtrainiert mit 377 Fotos aus dem Archiv cc0pictures
+  (github.com/cslr/cc0pictures, dort als CC0 bezeichnet, Quelle Unsplash)
+Trainingsbilder (selbst nicht enthalten):
+- Himmel: SkyFinder Dataset, CC BY 4.0, Mihail, Workman, Bessinger, Jacobs:
+  Sky Segmentation in the Wild (WACV 2016), doi 10.5281/zenodo.5884485
+- Himmel und Personen: COCO 2017 Panoptic, Masken CC BY 4.0, cocodataset.org;
+  nur Fotos mit den Lizenzen CC BY 2.0, CC BY-SA 2.0 oder ohne bekannte Rechte
+- Gesichter und Nachtpruefung: 413 Fotos aus cc0pictures; Vorlagen teils von
+  U2-Net Human (Apache-2.0) und dem Himmelsmodell oben
+- Motive: COCO 2017 (wie oben), SkyFinder, cc0pictures und Megalith-10m
+  (huggingface.co/datasets/drawthingsai/megalith-10m; Flickr-Fotos, die dort als
+  gemeinfrei, CC0 oder ohne bekannte Rechte ausgewiesen sind). Ausgangspunkt ist
+  unveraendert MobileNetV2 aus dem OpenCV Zoo.
+- Hauptmotiv: COCO 2017 (wie oben)
+
+Die vollstaendigen Lizenztexte liegen im Ordner "lizenztexte". Quelltexte der
+LGPL-Bibliotheken gibt es unter den oben genannten Adressen.
+
+Die LGPL-Bibliotheken liegen als einzelne Dateien im Programmordner und
+duerfen durch eigene Fassungen ersetzt werden.
+
+
+MITGELIEFERTE ZUSATZ-LOOKS (illuminator/data/looks.npz)
+LIZENZ
+CC BY-SA 4.0: nutzen, ändern und weitergeben erlaubt, auch gewerblich. Urheber
+nennen und geänderte Fassungen unter derselben Lizenz weitergeben.
+https://creativecommons.org/licenses/by-sa/4.0/deed.de
+CC BY 4.0 (die drei Film-Looks): wie oben, nur Urheber nennen. Nicht als
+eigene Looks ausgeben. https://creativecommons.org/licenses/by/4.0/deed.de
+Fotos, die damit bearbeitet werden, gehören weiterhin ganz dir.
+
+Änderung gegenüber den Originalen: auf 33 Stufen umgerechnet, als .cube
+gespeichert und umbenannt. Markennamen in den Originalnamen gehören ihren
+Inhabern; es besteht keine Verbindung zu ihnen.
+Sammlung: https://github.com/cyangraphics/clut
+
+LISTE
+Dia Tiefblau.cube
+    Original: lomography_x-pro_slide_200.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Dia Cyan Kreuz.cube
+    Original: fuji_superia_200_xpro.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Dia Kräftig.cube
+    Original: fuji_velvia_50.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Dia Pastell Lila.cube
+    Original: polaroid_polachrome.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Dia Neutral.cube
+    Original: fuji_provia_400x.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Dia Leuchtend.cube
+    Original: polaroid_690.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Dia Klassisch 25.cube
+    Original: kodak_kodachrome_25.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Dia Satt Rot.cube
+    Original: generic_kodak_ektachrome_100_vs.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Dia Klassisch 200.cube
+    Original: kodak_kodachrome_200.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Dia Warm.cube
+    Original: agfa_precisa_100.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Dia Rosé.cube
+    Original: kodak_e-100_gx_ektachrome_100.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Negativ Hell und Klar.cube
+    Original: kodak_portra_400.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Negativ Rotstich.cube
+    Original: lomography_redscale_100.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Negativ Milchig.cube
+    Original: fuji_superia_x-tra_800.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Negativ Kreuz Türkis.cube
+    Original: kodak_elite_100_xpro.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Negativ Ultra Rot.cube
+    Original: agfa_ultra_color_100.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Negativ Alltag.cube
+    Original: fuji_superia_200.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Negativ Gedeckt.cube
+    Original: kodak_elite_color_200.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Negativ Sommerurlaub.cube
+    Original: agfa_vista_200.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Negativ Grün Kräftig.cube
+    Original: fuji_superia_800.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Sofortbild Warm.cube
+    Original: polaroid_px-680_warm.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Sofortbild Abgelaufen.cube
+    Original: polaroid_time_zero_(expired).png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Sofortbild Kontrast.cube
+    Original: polaroid_690.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Sofortbild Kühl.cube
+    Original: polaroid_669_cold.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Sofortbild Gelbgrün.cube
+    Original: polaroid_px-70_cold.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Sofortbild Kühl Kontrast.cube
+    Original: polaroid_690_cold.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+SW Hart und Hell.cube
+    Original: kodak_tmax_3200.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+SW Fein.cube
+    Original: fuji_neopan_acros_100.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+SW Klar.cube
+    Original: agfa_apx_100.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+SW Infrarot.cube
+    Original: rollei_ir_400.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+SW Ortho.cube
+    Original: rollei_ortho_25.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+SW Dunkler Himmel.cube
+    Original: rollei_retro_80s.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+SW Körnig Dunkel.cube
+    Original: fuji_neopan_1600.png
+    Urheber: Pat David, über cyangraphics/clut, CC BY-SA 4.0
+Effekt Heller Sommer.cube
+    Original: goldfx_bright_summer_heat.png
+    Urheber: Marc Roovers, über cyangraphics/clut, CC BY-SA 4.0
+Effekt Anno 1870.cube
+    Original: analogfx_anno_1870_color.png
+    Urheber: Marc Roovers, über cyangraphics/clut, CC BY-SA 4.0
+Effekt Sepia Kräftig.cube
+    Original: analogfx_sepia_color.png
+    Urheber: Marc Roovers, über cyangraphics/clut, CC BY-SA 4.0
+Effekt Vintage SW.cube
+    Original: zilverfx_vintage_b_w.png
+    Urheber: Marc Roovers, über cyangraphics/clut, CC BY-SA 4.0
+Effekt Frühling.cube
+    Original: goldfx_spring_breeze.png
+    Urheber: Marc Roovers, über cyangraphics/clut, CC BY-SA 4.0
+Effekt Heisser Sommer.cube
+    Original: goldfx_hot_summer_heat.png
+    Urheber: Marc Roovers, über cyangraphics/clut, CC BY-SA 4.0
+Effekt Heller Frühling.cube
+    Original: goldfx_bright_spring_breeze.png
+    Urheber: Marc Roovers, über cyangraphics/clut, CC BY-SA 4.0
+Effekt Sommer.cube
+    Original: goldfx_summer_heat.png
+    Urheber: Marc Roovers, über cyangraphics/clut, CC BY-SA 4.0
+Film Fade.cube
+    Original: slay-02-fade.cube
+    Urheber: slay, https://github.com/slaycamera/luts, CC BY 4.0
+Film Neon.cube
+    Original: slay-03-neon.cube
+    Urheber: slay, https://github.com/slaycamera/luts, CC BY 4.0
+Film Amber.cube
+    Original: slay-01-amber.cube
+    Urheber: slay, https://github.com/slaycamera/luts, CC BY 4.0

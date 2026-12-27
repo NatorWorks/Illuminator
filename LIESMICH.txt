@@ -1,0 +1,26 @@
+ILLUMINATOR 1.0.0 - Fotobearbeitung mit Motiverkennung
+© 2026 Sascha Pape - freie Software unter der GNU GPL, Version 3 oder später
+
+INSTALLIEREN
+  Linux Mint 21/22, Ubuntu ab 22.04, Debian ab 12:
+      sudo apt install ./illuminator_1.0.0_amd64.deb
+  Fedora:
+      sudo dnf install ./illuminator-1.0.0-1.x86_64.rpm
+  Alle anderen: AppImage ausführbar machen und starten.
+
+ENTFERNEN
+      sudo apt remove illuminator        bzw.   sudo dnf remove illuminator
+  Eigene Daten liegen in ~/.local/share/illuminator und ~/.config/illuminator.
+
+OHNE FENSTER (Stapel)
+      illuminator --auto vivid -o Zielordner Ordner_mit_Fotos
+      illuminator --auto natural --entrauschen 85 Foto.nef     mit KI-Entrauschung
+      illuminator --auto natural --hotpixel 50 --entrauschen 85 Nachthimmel.nef
+      illuminator --info        zeigt, welche Grafikkarte benutzt wird
+
+ALS ZUSATZPROGRAMM
+      illuminator --edit datei.tif     bearbeitet die Datei und schreibt sie zurück
+
+AUS DEM QUELLTEXT BAUEN
+      pip install PySide6-Essentials opencv-python-headless numpy rawpy tifffile imagecodecs pi-heif ncnn pillow piexif pyinstaller
+      packaging/build.sh [Pfad zur AppImage-Laufzeit]

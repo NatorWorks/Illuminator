@@ -1,0 +1,47 @@
+ILLUMINATOR - ÄNDERUNGEN
+========================
+
+Version 1.0.0 (27.12.2026) - erste Version
+Freie Software unter der GNU GPL, Version 3 oder später
+
+Erkennung (läuft komplett auf dem Rechner)
+- 15 Motivarten, Gesichter mit 468 Punkten, Himmel, Personen und Hauptmotiv
+- Alle neu trainierten Netze lernten mit freien Bildern (COCO, SkyFinder, Megalith, cc0pictures)
+- Gemessen auf Fotos, die nicht im Training waren (erste Fassung -> jetzt):
+  Motivart im Schnitt je Art 48 -> 87 %
+  Himmel 78 -> 84 %, dunkle/verrauschte Fotos 51 -> 75 %, fremde Kameras 67 -> 86 %
+  Personen 62 -> 66 % Übereinstimmung, Fehlalarme 41 -> 7 %
+  Hauptmotiv 68 -> 70 %
+- Nachtfotos: eigenes zweites Netz für Sternenhimmel und Polarlicht
+- Motiv "Nacht" erkennt Sternenhimmel und Polarlicht am Himmel selbst, auch bei hellen Aufnahmen
+- Behoben: Personenmaske erfasste den Hintergrund leicht mit
+
+Bearbeitung
+- Dateifenster mit eigenen, hellen Symbolen (unabhängig vom Desktop-Design), Schnellzugriff auf Bilder, Downloads und eingehängte Laufwerke
+- Hotpixel entfernen: sucht bei RAW-Dateien direkt in den Sensordaten, Sterne bleiben stehen
+- KI-Entrauschung: neuronales Netz, mit nachgestelltem Kamerarauschen trainiert; läuft über
+  Vulkan auf der Grafikkarte oder auf dem Prozessor, einzeln und im Stapel
+- 7 Arbeitsweisen, passend zum Motiv; Regler "Entwickeln" für die Gesamtstärke
+- Ton, Licht, Tonwerte, Kurven, Präsenz, Farbe, Hautton, Schärfen, Rauschreduzierung
+- Porträt: Augen, rote Augen, Gesicht, Zähne, Lippen, Haut, Make-up, Licht je Person
+- 75 Farblooks (31 eigene, 44 freie: Dia, Negativ, Sofortbild, Schwarzweiß, Effekte), Farbräder, 8 Farbbänder, Schwarzweiß
+- Verlaufsfilter (linear, radial, Himmel), Himmelsmaske mit Pinsel, 8 Ersatzhimmel
+- Fleckenentfernung, Staub und Kratzer, verblasste Farben, Hintergrundunschärfe, Tilt-Shift
+- Zuschneiden mit Vorschlägen, Ausrichten, Perspektive, Vignette, Filmkorn, Rahmen
+- Eigene .cube-Dateien hinzufügen (Knopf oder ins Fenster ziehen), umbenennen, löschen
+
+Prüfen und Verwalten
+- Histogramm, Wellenform, Parade, Vektorskop, Lupe, Fokusmaske, Messpunkte, Softproof
+- Sterne, Auswahl, Filter, Raster, Vollbild-Sichtung, eigene Arbeitsbereiche und Tastenkürzel
+
+Dateien
+- Öffnet RAW-Dateien der bekannten Kamerahersteller (LibRaw 0.22) und alle gängigen Bildformate
+- Speichert JPG, TIF, PNG, DNG, WebP, AVIF, JPEG XL; einzeln oder als Stapel
+- Wasserzeichen, Metadaten, Privatsphäre-Schalter, Druck, Kontaktabzug als PDF
+
+Technik
+- Grafikkarten von Intel, AMD/ATI und Nvidia über OpenGL 3.3
+- Neue Grafiktreiber werden zuerst in einem eigenen Prozess getestet, ein Treiberfehler
+  kann das Programm so nicht beenden
+- Hilfe-Menü: Ein Projekt von Sascha Pape; Kaffeetasse zum Unterstützen per PayPal
+- Wayland und X11, Deutsch und Englisch, helles und dunkles Aussehen

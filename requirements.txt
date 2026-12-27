@@ -1,0 +1,11 @@
+PySide6-Essentials
+opencv-python-headless
+numpy
+rawpy
+tifffile
+imagecodecs
+pi-heif
+ncnn
+pillow
+piexif
+pyinstaller

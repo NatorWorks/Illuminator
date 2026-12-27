@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.saschapape.Illuminator</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Illuminator</name>
+  <summary>Photo editing with scene detection</summary>
+  <summary xml:lang="de">Fotobearbeitung mit Motiverkennung</summary>
+  <developer id="de.saschapape"><name>Sascha Pape</name></developer>
+  <description>
+    <p>Illuminator recognises scenes, faces and sky and enhances your photos with one click or with full manual control.</p>
+    <p xml:lang="de">Illuminator erkennt Motiv, Gesichter und Himmel und verbessert Fotos mit einem Klick oder von Hand.</p>
+    <p>Everything runs on your computer. No photo is uploaded.</p>
+    <p xml:lang="de">Alles läuft auf diesem Rechner. Kein Foto wird hochgeladen.</p>
+  </description>
+  <launchable type="desktop-id">de.saschapape.Illuminator.desktop</launchable>
+  <icon type="stock">de.saschapape.Illuminator</icon>
+  <categories><category>Graphics</category><category>Photography</category></categories>
+  <provides><binary>illuminator</binary></provides>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="1.0.0" date="2026-12-27"><description><p>First release.</p><p xml:lang="de">Erste Version.</p></description></release></releases>
+</component>
